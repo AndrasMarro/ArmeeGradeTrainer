@@ -117,8 +117,8 @@ const SwissArmyRanksApp = () => {
     setIsCorrect(correct);
     setShowResult(true);
 
+    if (correct) setScore(score + 1);
     if (gameMode === 'learning') {
-      if (correct) setScore(score + 1);
       setQuestionsAnswered(questionsAnswered + 1);
     } else if (gameMode === 'test') {
       setQuestionsAnswered(questionsAnswered + 1);
@@ -341,7 +341,7 @@ const SwissArmyRanksApp = () => {
                     onClick={() => setMode('results')}
                     className='bg-red-500 text-white font-semibold py-2 px-3 ml-2 rounded-xl shadow-lg'
                   >
-                    surrender
+                    Resultat
                   </button>
                 )}
               </div>
@@ -355,7 +355,9 @@ const SwissArmyRanksApp = () => {
                 </div>
               ) : gameMode === 'test' ? (
                 <div className='text-center mr-4'>
-                  <p className='text-2xl font-bold text-red-600'>{questionsAnswered}</p>
+                  <p className='text-2xl font-bold text-red-600'>
+                    {questionsAnswered} {score}ja
+                  </p>
                 </div>
               ) : (
                 <div className='text-center'>
@@ -382,7 +384,7 @@ const SwissArmyRanksApp = () => {
                     className='max-h-32 object-contain rounded-lg border-2 shadow-xl'
                   />
                 ) : (
-                  <div className='bg-gray-100 px-8 py-16 rounded-lg'>
+                  <div className='bg-gray-100 max-h-32 px-8 py-16 rounded-lg'>
                     <p className='text-gray-400 text-sm'>Kein Abzeichen</p>
                   </div>
                 )}
@@ -444,12 +446,17 @@ const SwissArmyRanksApp = () => {
                   }`}
                 >
                   {isCorrect ? '✓ Richtig!' : '✗ Falsch!'}
+                  {/* hier */}
                 </p>
-                {!isCorrect && (
+                {/* {!isCorrect && (
                   <p className='text-center text-sm text-gray-700 mt-2'>
-                    Richtige Antwort: <strong>{currentQuestion.name.de}</strong>
+                    Richtige Antwort:{' '}
+                    <strong>
+                      {' '}
+                      {language === 'de' ? currentQuestion.name.de : currentQuestion.name.fr}
+                    </strong>
                   </p>
-                )}
+                )} */}
               </div>
             )}
 
